@@ -13,9 +13,9 @@ This repository allows the replication of all results reported in the paper. In 
 
 This guide make us of: 
 
-- PyTerrier using pyterrier_dr plugin for dense indexing and retrieval
-- SuiteEval for evaluation
-- Tevatron for training RankLLaMA
+- [PyTerrier](https://github.com/terrier-org/pyterrier) using [pyterrier_dr plugin](https://github.com/terrierteam/pyterrier_dr) for dense indexing and retrieval
+- [SuiteEval](https://github.com/Parry-Parry/suiteeval) for evaluation
+- [Tevatron](https://github.com/texttron/tevatron/tree/main) for training RankLLaMA
 
 ## Structures 
 
