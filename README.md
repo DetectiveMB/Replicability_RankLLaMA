@@ -21,7 +21,8 @@ This guide make us of:
 
 The folder are as follows: 
 
-- 
+- *reproduced_results* contains all the reproduces logs and performance on MS MARCO Dev, DL 19 and 20, BEIR of RankLLaMA (public and reproduced ones) and RankQwen.
+- *src* contains the codes to reproduce all out training and evaluations.
 
 Each folder contains:
 
