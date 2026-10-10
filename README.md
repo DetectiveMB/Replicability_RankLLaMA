@@ -8,14 +8,15 @@ This repository allows the replication of all results reported in the paper. In 
 - Scripts to produce the training over MSMARCO
 - Scripts to produce the evaluation over MSMARCO Dev (small), DL 19 and 20, BEIR
 
+This project builds upon and extends components from Tevatron and PyTerrier. We sincerely thank the authors for their open-source contributions, which greatly facilitated our work.
 
 ## Prerequisites 
 
 This guide make us of: 
 
-- [PyTerrier](https://github.com/terrier-org/pyterrier) using [pyterrier_dr plugin](https://github.com/terrierteam/pyterrier_dr) for dense indexing and retrieval
+- [PyTerrier](https://github.com/terrier-org/pyterrier) using [pyterrier_dr plugin](https://github.com/terrierteam/pyterrier_dr) for dense indexing
 - [SuiteEval](https://github.com/Parry-Parry/suiteeval) for evaluation
-- [Tevatron](https://github.com/texttron/tevatron/tree/main) for training RankLLaMA
+- [Tevatron](https://github.com/texttron/tevatron/tree/main) for training RankLLaMA and RankQwen
 
 ## Structures 
 
@@ -27,4 +28,4 @@ The folder are as follows:
 Each folder contains:
 
 - run files for RepLLaMA and each variant of RankLLaMA, on the following query sets Dev (small), DL 19 and 20, BEIR.
-- the log files for the training run of each variant of RankLLaMA
+- the log files for the training run of each variant of RankLLaMA and RankQwen
