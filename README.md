@@ -1,4 +1,4 @@
-# RankLLaMA_experiments
+# A Reproducibility Study of RankLLaMA
 
 This is the virtual appendix for the RankLLaMA replicability paper currently under review.
 
