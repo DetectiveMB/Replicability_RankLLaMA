@@ -29,3 +29,17 @@ Each folder contains:
 
 - run files for RepLLaMA and each variant of RankLLaMA, on the following query sets Dev (small), DL 19 and 20, BEIR.
 - the log files for the training run of each variant of RankLLaMA and RankQwen
+
+## 1. Reproduce Environment
+
+## 2. Quick Start
+
+## 3. Generate the RepLLaMA negative examples (i.e. the training dataset)
+
+## 4. Train and evaluate scoring-based RankLLaMA and RankQwen
+
+## 5. Train and evaluate GenRankLLaMA and GenRankQwen
+
+
+
+
