@@ -137,5 +137,5 @@ Different from the approaches based on a scoring linear head, for the generative
 - add the relevant instruction to the prompt ```relevant_prefix 'relevant:'```
 - specify the tokens to generate, in our approach they are ```true_token 'true'``` and ```false_token 'false'```
 
-
+## 4. Evaluate the trained models
 
