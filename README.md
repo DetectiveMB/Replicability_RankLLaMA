@@ -79,12 +79,12 @@ torchrun \
     "
 ```
 
-# Configure the first analysis of our reproducibility paper - training dataset, i.e. choice of negative example
+### Configure the first analysis of our reproducibility paper - training dataset, i.e. choice of negative example
 
 Our repository supports the use of different training datasets. The name of the training dataset can be modified in the running code with the variable:
 - ```DATA_PATH``` is the path to the jsonl training file created at step 1. Change this value to ```Tevatron/msmarco-passage-aug``` if the aim is to train RankLLaMA with BM25-negatives
 
-# Configure the first analysis of our reproducibility paper - LLM backbone
+### Configure the first analysis of our reproducibility paper - LLM backbone
 
 Our repository supports the use of different initial LLMs. The name of the initial LLM can be modified in the running code with the variable:
 - ```MODEL_PATH``` is the huggingface path to the model that you want to train, such as [LLaMA-2](https://huggingface.co/meta-llama/Llama-2-7b-hf)
