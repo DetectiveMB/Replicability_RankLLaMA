@@ -22,21 +22,25 @@ This guide make us of:
 
 The folder are as follows: 
 
-- *reproduced_results* contains all the reproduces logs and performance on MS MARCO Dev, DL 19 and 20, BEIR of RankLLaMA (public and reproduced ones) and RankQwen.
+- *reproduced_results* contains all the reproduces logs and performance on MS MARCO Dev, DL 19 and 20, BEIR of RankLLaMA (public, replicated and generative)), RankMistral (scoring and generative) and RankQwen (scoring and generative).
 - *src* contains the codes to reproduce all out training and evaluations.
 
-Each folder contains:
-
-- run files for RepLLaMA and each variant of RankLLaMA, on the following query sets Dev (small), DL 19 and 20, BEIR.
-- the log files for the training run of each variant of RankLLaMA and RankQwen
-
-## 1. Reproduce Environment
+## 1. Replicate Environment
 
 ## 2. Quick Start
 
 ## 3. Generate the RepLLaMA negative examples (i.e. the training dataset)
 
-## 4. Train and evaluate scoring-based RankLLaMA and RankQwen
+To replicate the dataset used for training RankLLaMA, we randomly select 15 top-200 negatives documents retrieved by RepLLaMA. To replicate the dataset, run the command:
+
+```
+python create_dataset.py
+```
+
+## 4. Train and evaluate RankLLaMA, RankMistral RankQwen
+
+## 5. Train and evaluate the Generative versions of RankLLaMA, RankMistral RankQwen
+
 
 ## 5. Train and evaluate GenRankLLaMA and GenRankQwen
 
