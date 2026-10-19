@@ -1,4 +1,4 @@
-# A Reproducibility Study of RankLLaMA
+# Improved Relevance Estimation for LLM Rerankers: A Replicability Study of RankLLaMA
 
 This is the virtual appendix for the RankLLaMA replicability paper currently under review.
 
