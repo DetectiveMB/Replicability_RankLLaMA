@@ -37,6 +37,53 @@ To train RankLLaMA with BM25-negatives, as reported in our paper, we rely on the
 
 ## 2. Train and evaluate RankLLaMA, RankMistral RankQwen
 
+To train RankLLaMA, RankMistral and RankQwen, run the following command: 
+
+```
+srun --ntasks=$SLURM_JOB_NUM_NODES \
+     --ntasks-per-node=1 \
+     bash -c "
+torchrun \
+    --nnodes=$SLURM_JOB_NUM_NODES \
+    --nproc_per_node=4 \
+    --node_rank=\$SLURM_NODEID \
+    --master_addr=$MASTER_ADDR \
+    --master_port=$MASTER_PORT \
+    src/tevatron/reranker/driver/train.py \
+    --output_dir $OUTPUT_DIR \
+    --model_name_or_path $MODEL_PATH \
+    --relevant_prefix 'relevant:' \
+    --lora \
+    --lora_r 32 \
+    --lora_target_modules q_proj,k_proj,v_proj,o_proj,down_proj,up_proj,gate_proj \
+    --train_group_size 16 \
+    --dataset_path $DATA_PATH \
+    --query_prefix 'query:' \
+    --passage_prefix 'document:' \
+    --gradient_checkpointing \
+    --save_steps 15000 \
+    --bf16 \
+    --per_device_train_batch_size 8 \
+    --gradient_accumulation_steps 1 \
+    --learning_rate 1e-4 \
+    --num_train_epochs 1 \
+    --warmup_ratio 0.1 \
+    --report_to none \
+    --save_only_model \
+    --rerank_max_len 196 \
+    --ddp_find_unused_parameters False \
+    --dataloader_drop_last True \
+    --dataloader_num_workers 4 \
+    --logging_steps 100 \
+    "
+```
+
+where:
+- ```MODEL_PATH``` is the huggingface path to the model that you want to train, such as [LLaMA-2](https://huggingface.co/meta-llama/Llama-2-7b-hf)
+- ```DATA_PATH``` is the path to the jsonl training file created at step 1
+- ```OUTPUT_DIR``` is the path where to save the trained model
+
+
 ## 3. Train and evaluate the Generative versions of RankLLaMA, RankMistral RankQwen
 
 ## 4. Train and evaluate GenRankLLaMA and GenRankQwen
