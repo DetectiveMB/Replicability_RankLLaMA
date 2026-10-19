@@ -25,6 +25,14 @@ The folder are as follows:
 - *reproduced_results* contains all the reproduces logs and performance on MS MARCO Dev, DL 19 and 20, BEIR of RankLLaMA (public, replicated and generative)), RankMistral (scoring and generative) and RankQwen (scoring and generative).
 - *src* contains the codes to reproduce all out training and evaluations.
 
+## 0. Install the required environment 
+
+We use Torch version 2.2.1 and Transformers version 4.51.0
+
+The ./requirements.txt file lists the core dependencies.
+
+Our experiments are conducted on a computing cluster containing NVIDIA A100 GPUs and Intel Xeon Platinum CPUs.
+
 ## 1. Generate the RepLLaMA negative examples (i.e. the training dataset)
 
 To replicate the dataset used for training RankLLaMA, we randomly select 15 top-200 negatives documents retrieved by RepLLaMA. To replicate the dataset, run the command:
@@ -78,6 +86,8 @@ torchrun \
     --logging_steps 100 \
     "
 ```
+
+Each trainining takes about 20 hours on eight GPUs, for a total of 160 GPU hours overall. 
 
 ### Configure the first analysis of our reproducibility paper - training dataset, i.e. choice of negative example
 
