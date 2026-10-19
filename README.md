@@ -25,9 +25,7 @@ The folder are as follows:
 - *reproduced_results* contains all the reproduces logs and performance on MS MARCO Dev, DL 19 and 20, BEIR of RankLLaMA (public, replicated and generative)), RankMistral (scoring and generative) and RankQwen (scoring and generative).
 - *src* contains the codes to reproduce all out training and evaluations.
 
-## 1. Replicate Environment
-
-## 2. Generate the RepLLaMA negative examples (i.e. the training dataset)
+## 1. Generate the RepLLaMA negative examples (i.e. the training dataset)
 
 To replicate the dataset used for training RankLLaMA, we randomly select 15 top-200 negatives documents retrieved by RepLLaMA. To replicate the dataset, run the command:
 
@@ -35,12 +33,11 @@ To replicate the dataset used for training RankLLaMA, we randomly select 15 top-
 python src/tevatron/create_dataset.py
 ```
 
-## 3. Train and evaluate RankLLaMA, RankMistral RankQwen
+## 2. Train and evaluate RankLLaMA, RankMistral RankQwen
 
-## 4. Train and evaluate the Generative versions of RankLLaMA, RankMistral RankQwen
+## 3. Train and evaluate the Generative versions of RankLLaMA, RankMistral RankQwen
 
-
-## 5. Train and evaluate GenRankLLaMA and GenRankQwen
+## 4. Train and evaluate GenRankLLaMA and GenRankQwen
 
 
 
