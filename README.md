@@ -86,6 +86,56 @@ where:
 
 ## 3. Train and evaluate the Generative versions of RankLLaMA, RankMistral RankQwen
 
+To train the **generative** RankLLaMA, RankMistral and RankQwen, run the following command: 
+
+```
+srun --ntasks=$SLURM_JOB_NUM_NODES \
+     --ntasks-per-node=1 \
+     bash -c "
+torchrun \
+    --nnodes=$SLURM_JOB_NUM_NODES \
+    --nproc_per_node=4 \
+    --node_rank=\$SLURM_NODEID \
+    --master_addr=$MASTER_ADDR \
+    --master_port=$MASTER_PORT \
+    src/tevatron/reranker/driver/train.py \
+    --output_dir $OUTPUT_DIR \
+    --model_name_or_path $MODEL_PATH \
+    --relevant_prefix 'relevant:' \
+    --lora \
+    --lora_r 32 \
+    --lora_target_modules q_proj,k_proj,v_proj,o_proj,down_proj,up_proj,gate_proj \
+    --train_group_size 16 \
+    --dataset_path $DATA_PATH \
+    --query_prefix 'query:' \
+    --passage_prefix 'document:' \
+    --relevant_prefix 'relevant:'
+    --generative True \
+    --true_token 'true' \
+    --false_token 'false' \
+    --gradient_checkpointing \
+    --save_steps 15000 \
+    --bf16 \
+    --per_device_train_batch_size 8 \
+    --gradient_accumulation_steps 1 \
+    --learning_rate 1e-4 \
+    --num_train_epochs 1 \
+    --warmup_ratio 0.1 \
+    --report_to none \
+    --save_only_model \
+    --rerank_max_len 196 \
+    --ddp_find_unused_parameters False \
+    --dataloader_drop_last True \
+    --dataloader_num_workers 4 \
+    --logging_steps 100 \
+    "
+```
+
+Different from the approaches based on a scoring linear head, for the generative approach we have to further: 
+- add the relevant instruction to the prompt ```relevant_prefix 'relevant:'```
+- specify the tokens to generate, in our approach they are ```true_token 'true'``` and ```false_token 'false'```
+
+
 ## 4. Train and evaluate GenRankLLaMA and GenRankQwen
 
 
