@@ -98,19 +98,13 @@ class RerankerModel(nn.Module):
             return RerankerOutput(loss=loss, scores=ranker_logits)
 
         return RerankerOutput(loss=None, scores=ranker_logits)
-    
-    # def gradient_checkpointing_enable(self, **kwargs):
-    #     self.hf_model.base_model.model.gradient_checkpointing_enable(**kwargs)
+
 
     def _generative_scores(self, pair: Dict[str, Tensor]):
         out = self.hf_model(**pair, return_dict=True)
         last_logits = out.logits[:, -1, :]  # (batch, vocab) — next-token prediction logits
         true_logit = last_logits[:, self.true_token_id]
         false_logit = last_logits[:, self.false_token_id]
-        # raw, unbounded logit difference — NOT log_softmax. Ranking order is the
-        # same either way (softplus is monotonic), but this avoids stacking two
-        # saturating nonlinearities in series with the group-level cross_entropy
-        # softmax below, which was crushing gradients to near-zero.
         return true_logit - false_logit
 
    
@@ -121,49 +115,7 @@ class RerankerModel(nn.Module):
         else:
             self.hf_model.gradient_checkpointing_enable(**kwargs)
 
-    # @classmethod
-    # def build(
-    #         cls,
-    #         model_args: ModelArguments,
-    #         train_args: TrainingArguments,
-    #         **hf_kwargs,
-    # ):
-    #     base_model = cls.TRANSFORMER_CLS.from_pretrained(
-    #         model_args.model_name_or_path,
-    #         num_labels=1,
-    #         torch_dtype=torch.bfloat16 if train_args.bf16 else torch.float32,
-    #         attn_implementation="flash_attention_2",
-    #         **hf_kwargs,
-    #     )
-    #     if base_model.config.pad_token_id is None:
-    #         base_model.config.pad_token_id = 0
-    #     if model_args.lora or model_args.lora_name_or_path:
-    #         if train_args.gradient_checkpointing:
-    #             base_model.enable_input_require_grads()
-    #         if model_args.lora_name_or_path:
-    #             lora_config = LoraConfig.from_pretrained(model_args.lora_name_or_path, **hf_kwargs)
-    #             lora_model = PeftModel.from_pretrained(base_model, model_args.lora_name_or_path, torch_dtype=torch.bfloat16, attn_implementation="flash_attention_2")
-    #         else:
-    #             lora_config = LoraConfig(
-    #                 base_model_name_or_path=model_args.model_name_or_path,
-    #                 task_type=TaskType.SEQ_CLS,
-    #                 r=model_args.lora_r,
-    #                 lora_alpha=model_args.lora_alpha,
-    #                 lora_dropout=model_args.lora_dropout,
-    #                 target_modules=model_args.lora_target_modules.split(','),
-    #                 inference_mode=False,
-    #             )
-    #             lora_model = get_peft_model(base_model, lora_config)
-    #         model = cls(
-    #             hf_model=lora_model,
-    #             train_batch_size=train_args.per_device_train_batch_size,
-    #         )
-    #     else:
-    #         model = cls(
-    #             hf_model=base_model,
-    #             train_batch_size=train_args.per_device_train_batch_size,
-    #         )
-    #     return model
+    
 
     SPECIAL_TOKEN_ATTR_MAP = {
         "pad": "pad_token_id",
