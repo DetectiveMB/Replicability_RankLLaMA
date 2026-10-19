@@ -79,12 +79,15 @@ torchrun \
     "
 ```
 
-where:
-- ```MODEL_PATH``` is the huggingface path to the model that you want to train, such as [LLaMA-2](https://huggingface.co/meta-llama/Llama-2-7b-hf)
+# Configure the first analysis of our reproducibility paper - training dataset, i.e. choice of negative example
+
+Our repository supports the use of different training datasets. The name of the training dataset can be modified in the running code with the variable:
 - ```DATA_PATH``` is the path to the jsonl training file created at step 1. Change this value to ```Tevatron/msmarco-passage-aug``` if the aim is to train RankLLaMA with BM25-negatives
-- ```OUTPUT_DIR``` is the path where to save the trained model
 
+# Configure the first analysis of our reproducibility paper - LLM backbone
 
+Our repository supports the use of different initial LLMs. The name of the initial LLM can be modified in the running code with the variable:
+- ```MODEL_PATH``` is the huggingface path to the model that you want to train, such as [LLaMA-2](https://huggingface.co/meta-llama/Llama-2-7b-hf)
 
 ## 3. Train the Generative versions of RankLLaMA, RankMistral RankQwen
 
@@ -132,10 +135,9 @@ torchrun \
     --logging_steps 100 \
     "
 ```
-
 Different from the approaches based on a scoring linear head, for the generative approach we have to further: 
 - add the relevant instruction to the prompt ```relevant_prefix 'relevant:'```
 - specify the tokens to generate, in our approach they are ```true_token 'true'``` and ```false_token 'false'```
 
-## 4. Evaluate the trained models
+## 4. Run inference: evaluate the trained models
 
