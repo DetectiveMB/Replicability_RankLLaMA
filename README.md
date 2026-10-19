@@ -37,6 +37,7 @@ To train RankLLaMA with BM25-negatives, as reported in our paper, we rely on the
 
 ## 2. Train and evaluate RankLLaMA, RankMistral RankQwen
 
+We train the models on 8 NVIDIA A100 GPUs (2 nodes with 4 GPUs for each node). Each training takes 20 hours.
 To train RankLLaMA, RankMistral and RankQwen, run the following command: 
 
 ```
