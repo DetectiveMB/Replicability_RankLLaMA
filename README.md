@@ -35,7 +35,7 @@ python src/tevatron/create_dataset.py
 
 To train RankLLaMA with BM25-negatives, as reported in our paper, we rely on the public version the dataset: [Tevatron/msmarco-passage-aug](https://huggingface.co/datasets/Tevatron/msmarco-passage-aug))
 
-## 2. Train and evaluate RankLLaMA, RankMistral RankQwen
+## 2. Train RankLLaMA, RankMistral RankQwen
 
 We train the models on 8 NVIDIA A100 GPUs (2 nodes with 4 GPUs for each node). Each training takes 20 hours.
 To train RankLLaMA, RankMistral and RankQwen, run the following command: 
@@ -86,7 +86,7 @@ where:
 
 
 
-## 3. Train and evaluate the Generative versions of RankLLaMA, RankMistral RankQwen
+## 3. Train the Generative versions of RankLLaMA, RankMistral RankQwen
 
 To train the **generative** RankLLaMA, RankMistral and RankQwen, run the following command: 
 
