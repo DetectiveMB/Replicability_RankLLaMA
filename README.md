@@ -80,7 +80,7 @@ torchrun \
 
 where:
 - ```MODEL_PATH``` is the huggingface path to the model that you want to train, such as [LLaMA-2](https://huggingface.co/meta-llama/Llama-2-7b-hf)
-- ```DATA_PATH``` is the path to the jsonl training file created at step 1
+- ```DATA_PATH``` is the path to the jsonl training file created at step 1. Change this value to ```Tevatron/msmarco-passage-aug``` if the aim is to train RankLLaMA with BM25-negatives
 - ```OUTPUT_DIR``` is the path where to save the trained model
 
 
@@ -134,10 +134,6 @@ torchrun \
 Different from the approaches based on a scoring linear head, for the generative approach we have to further: 
 - add the relevant instruction to the prompt ```relevant_prefix 'relevant:'```
 - specify the tokens to generate, in our approach they are ```true_token 'true'``` and ```false_token 'false'```
-
-
-## 4. Train and evaluate GenRankLLaMA and GenRankQwen
-
 
 
 
