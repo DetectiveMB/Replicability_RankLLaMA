@@ -34,7 +34,7 @@ The folder are as follows:
 To replicate the dataset used for training RankLLaMA, we randomly select 15 top-200 negatives documents retrieved by RepLLaMA. To replicate the dataset, run the command:
 
 ```
-python create_dataset.py
+python src/tevatron/create_dataset.py
 ```
 
 ## 4. Train and evaluate RankLLaMA, RankMistral RankQwen
