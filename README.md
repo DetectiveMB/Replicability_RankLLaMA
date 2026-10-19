@@ -16,7 +16,7 @@ This guide make us of:
 
 - [PyTerrier](https://github.com/terrier-org/pyterrier) using [pyterrier_dr plugin](https://github.com/terrierteam/pyterrier_dr) for dense indexing
 - [SuiteEval](https://github.com/Parry-Parry/suiteeval) for evaluation
-- [Tevatron](https://github.com/texttron/tevatron/tree/main) for training RankLLaMA and RankQwen
+- [Tevatron](https://github.com/texttron/tevatron/tree/main) for training RankLLaMA, RankMistral, RankQwen and their generative variants
 
 ## Structures 
 
