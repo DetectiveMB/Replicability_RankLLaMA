@@ -33,6 +33,8 @@ To replicate the dataset used for training RankLLaMA, we randomly select 15 top-
 python src/tevatron/create_dataset.py
 ```
 
+To train RankLLaMA with BM25-negatives, as reported in our paper, we rely on the public version the dataset: [Tevatron/msmarco-passage-aug](https://huggingface.co/datasets/Tevatron/msmarco-passage-aug))
+
 ## 2. Train and evaluate RankLLaMA, RankMistral RankQwen
 
 ## 3. Train and evaluate the Generative versions of RankLLaMA, RankMistral RankQwen
