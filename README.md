@@ -151,3 +151,9 @@ Different from the approaches based on a scoring linear head, for the generative
 
 ## 4. Run inference: evaluate the trained models
 
+To replicate the results on BEIR: 
+
+```
+python src/beir_repllama.py --
+```
+
