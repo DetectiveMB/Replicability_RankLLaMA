@@ -151,9 +151,13 @@ Different from the approaches based on a scoring linear head, for the generative
 
 ## 4. Run inference: evaluate the trained models
 
-To replicate the results on BEIR: 
+To replicate the results on BEIR, run: 
 
 ```
-python src/beir_repllama.py --
+python src/beir_repllama.py --model meta-llama/Llama-2-7b-hf --peft_model model_rankllama_classifier --relevance scoring
 ```
 
+The function receives three different input:
+- ```model```, i.e. the backbone model to evaluate
+- ```peft_model```, i.e. the trained model to evaluate, e.g. ```model_rankllama_classifier``` from our [Anonymous Huggingface](https://anonymous-hf.com/a/wyz3nvfwmf1u/)
+- ```relevance```, i.e. the relevance estimation methods to be applied
