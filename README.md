@@ -151,6 +151,49 @@ Different from the approaches based on a scoring linear head, for the generative
 
 ## 4. Run inference: evaluate the trained models
 
+To evaluate the model on DL 19, DL 20 and Dev.small, run the following: 
+
+- for the scoring approach: 
+```
+python ./src/tevatron/reranker/driver/rerank.py \
+--output_dir=temp \
+--model_name_or_path $MODEL_PATH\
+--lora_name_or_path &PEFT_PATH \
+--tokenizer_name $MODEL_PATH \
+--per_device_eval_batch_size 64 \
+--rerank_max_len 196 \
+--append_eos_token \
+--dataset_name json \
+--query_prefix "query:" \
+--passage_prefix "document:" \
+--rerank_output_path ./run.rankllama_classifier.psg.dev.txt
+```
+
+- for the generative relevance estimation approach: 
+```
+python ./src/tevatron/reranker/driver/rerank.py \
+--output_dir=temp \
+--model_name_or_path $MODEL_PATH\
+--lora_name_or_path &PEFT_PATH \
+--tokenizer_name $MODEL_PATH \
+--per_device_eval_batch_size 64 \
+--rerank_max_len 196 \
+--append_eos_token \
+--dataset_name json \
+--query_prefix "query:" \
+--passage_prefix "document:" \
+--generative True \
+--true_token 'true' \
+--false_token 'false' \
+--relevant_prefix "relevant:" \
+--rerank_output_path ./run.rankllama_generative.psg.dev.txt
+```
+
+
+where:
+- ```MODEL_PATH``` is the Huggingface path to the model that you want to train, such as [LLaMA-2](https://huggingface.co/meta-llama/Llama-2-7b-hf)
+- ```PEFT_PATH``` is the trained model to evaluate, e.g. ```model_rankllama_classifier``` from our [Anonymous Huggingface](https://anonymous-hf.com/a/wyz3nvfwmf1u/)
+
 To replicate the results on BEIR, run: 
 
 ```
@@ -158,6 +201,6 @@ python src/beir_repllama.py --model meta-llama/Llama-2-7b-hf --peft_model model_
 ```
 
 The function receives three different input:
-- ```model```, i.e. the backbone model to evaluate
-- ```peft_model```, i.e. the trained model to evaluate, e.g. ```model_rankllama_classifier``` from our [Anonymous Huggingface](https://anonymous-hf.com/a/wyz3nvfwmf1u/)
-- ```relevance```, i.e. the relevance estimation methods to be applied
+- ```model``` is the backbone model to evaluate
+- ```peft_model``` is the trained model to evaluate, e.g. ```model_rankllama_classifier``` from our [Anonymous Huggingface](https://anonymous-hf.com/a/wyz3nvfwmf1u/)
+- ```relevance``` is the relevance estimation methods to be applied
