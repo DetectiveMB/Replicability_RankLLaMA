@@ -46,44 +46,6 @@ class ModelArguments:
         metadata={"help": "lora target modules"}
     )
 
-    prompt_tuning: bool = field(
-        default=False, metadata={"help": "Use PEFT prompt tuning"}
-        )
-    prompt_tuning_name_or_path: str = field(
-        default=None, metadata={"help": "Path to a previously trained prompt-tuning adapter"}
-        )
-    num_virtual_tokens: int = field(
-        default=20, metadata={"help": "Number of trainable virtual/soft prompt tokens"}
-    )
-    prompt_tuning_init: str = field(
-        default="RANDOM", metadata={"help": "RANDOM or TEXT"}
-    )
-    prompt_tuning_init_text: str = field(
-        default=None, metadata={"help": "Init text, used only if prompt_tuning_init=TEXT"}
-    )
-
-    embedding_tuning: bool = field(
-        default=False,
-        metadata={"help": "Freeze the whole backbone except the classification head and a chosen subset of input-embedding rows."}
-    )
-    embedding_tuning_tokens: str = field(
-        default=None,
-        metadata={"help": "Comma-separated words whose embeddings stay trainable, e.g. 'query,document,relevant'. Everything else in the embedding table is frozen via a gradient mask."}
-    )
-    embedding_tuning_special_tokens: str = field(
-    default=None,
-    metadata={
-        "help": "Comma-separated list of special tokens to keep trainable alongside "
-                "embedding_tuning_tokens. Choose any combination of: pad,eos,bos,unk "
-                "(e.g. 'pad,eos'). Leave unset to train no special-token embeddings."
-    }
-    )
-
-    embedding_tuning_output_tokens: str = field(
-        default=None,
-        metadata={"help": "Comma-separated words whose embeddings are used to compute the output logits. Everything else in the embedding table is frozen via a gradient mask."}
-    )
-
     generative: bool = field(
         default=False, metadata={"help": "Score via true/false token generation instead of a classification head."}
         )
@@ -101,7 +63,7 @@ class ModelArguments:
 
     full_finetune: bool = field(
     default=False,
-    metadata={"help": "Train all model parameters (no LoRA/prompt-tuning/embedding restriction)."}
+    metadata={"help": "Train all model parameters (no LoRA)."}
 )
 
     
