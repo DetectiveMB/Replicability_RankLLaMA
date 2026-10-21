@@ -240,92 +240,7 @@ class RerankerModel(nn.Module):
                 train_batch_size=train_args.per_device_train_batch_size,
                 generative=model_args.generative, true_token_id=true_token_id, false_token_id=false_token_id,
                 score_type=score_type,
-            )
-
-        elif model_args.prompt_tuning or model_args.prompt_tuning_name_or_path:
-            if train_args.gradient_checkpointing:
-                base_model.enable_input_require_grads()
-            if model_args.prompt_tuning_name_or_path:
-                pt_config = PromptTuningConfig.from_pretrained(model_args.prompt_tuning_name_or_path, **hf_kwargs)
-                pt_model = PeftModel.from_pretrained(
-                    base_model, model_args.prompt_tuning_name_or_path, torch_dtype=torch.bfloat16
-                )
-            else:
-                pt_config = PromptTuningConfig(
-                    base_model_name_or_path=model_args.model_name_or_path,
-                    task_type=peft_task_type,
-                    num_virtual_tokens=model_args.num_virtual_tokens,
-                    prompt_tuning_init=(
-                        PromptTuningInit.TEXT if model_args.prompt_tuning_init == "TEXT" else PromptTuningInit.RANDOM
-                    ),
-                    prompt_tuning_init_text=model_args.prompt_tuning_init_text,
-                    tokenizer_name_or_path=model_args.model_name_or_path,
-                )
-                pt_model = get_peft_model(base_model, pt_config)
-            pt_model.print_trainable_parameters()
-            model = cls(
-                hf_model=pt_model,
-                train_batch_size=train_args.per_device_train_batch_size,
-                generative=model_args.generative, true_token_id=true_token_id, false_token_id=false_token_id,
-                score_type=score_type,
-            )
-
-        elif model_args.embedding_tuning:
-            for p in base_model.parameters():
-                p.requires_grad = False
-
-            if not model_args.generative:
-                head = getattr(base_model, "score", None) or getattr(base_model, "classifier", None)
-                if head is not None:
-                    for p in head.parameters():
-                        p.requires_grad = True
-
-            input_embed_layer = base_model.get_input_embeddings()
-            input_embed_layer.weight.requires_grad = True
-            grad_mask = cls._build_embedding_grad_mask(
-                tokenizer,
-                input_embed_layer.weight.shape[0],
-                model_args.embedding_tuning_tokens,
-                special_tokens_str=model_args.embedding_tuning_special_tokens,
-            ).to(input_embed_layer.weight.device, input_embed_layer.weight.dtype)
-            base_model.register_buffer("_embedding_tuning_grad_mask_in", grad_mask, persistent=False)
-
-            def _mask_grad_hook_in(grad, _base_model=base_model):
-                mask = _base_model._embedding_tuning_grad_mask_in.to(grad.device)
-                return grad * mask.unsqueeze(-1)
-            input_embed_layer.weight.register_hook(_mask_grad_hook_in)
-
-            if model_args.generative and not getattr(base_model.config, "tie_word_embeddings", False):
-                output_embed_layer = base_model.get_output_embeddings()
-                if output_embed_layer is not None and output_embed_layer.weight is not input_embed_layer.weight:
-                    output_embed_layer.weight.requires_grad = True
-
-                    out_grad_mask = cls._build_embedding_grad_mask(
-                        tokenizer,
-                        output_embed_layer.weight.shape[0],
-                        model_args.embedding_tuning_output_tokens,
-                        special_tokens_str=None,
-                    ).to(output_embed_layer.weight.device, output_embed_layer.weight.dtype)
-
-                    base_model.register_buffer("_embedding_tuning_grad_mask_out", out_grad_mask, persistent=False)
-
-                    def _mask_grad_hook_out(grad, _base_model=base_model):
-                        mask = _base_model._embedding_tuning_grad_mask_out.to(grad.device)
-                        return grad * mask.unsqueeze(-1)
-                    output_embed_layer.weight.register_hook(_mask_grad_hook_out)
-
-                    n_out_rows = int(out_grad_mask.sum().item())
-                    logger.info(
-                        f"generative embedding_tuning: unfroze {n_out_rows} row(s) in lm_head.weight "
-                        f"(from embedding_tuning_output_tokens={model_args.embedding_tuning_output_tokens!r})"
-                    )
-
-            model = cls(
-                hf_model=base_model,
-                train_batch_size=train_args.per_device_train_batch_size,
-                generative=model_args.generative, true_token_id=true_token_id, false_token_id=false_token_id,
-                score_type=score_type,
-            )
+            )           
 
         elif getattr(model_args, "full_finetune", False):
             for p in base_model.parameters():
@@ -350,7 +265,6 @@ class RerankerModel(nn.Module):
     def load(cls,
              model_name_or_path: str,
              lora_name_or_path: str = None,
-             prompt_tuning_name_or_path: str = None,
              generative: bool = False,
              true_token: str = "true",
              false_token: str = "false",
@@ -388,11 +302,6 @@ class RerankerModel(nn.Module):
             lora_model = PeftModel.from_pretrained(base_model, lora_name_or_path, config=lora_config, local_files_only=True)
             lora_model = lora_model.merge_and_unload()
             model = cls(hf_model=lora_model, generative=generative, true_token_id=true_token_id,
-                         false_token_id=false_token_id, score_type=score_type)
-        elif prompt_tuning_name_or_path:
-            pt_config = PromptTuningConfig.from_pretrained(prompt_tuning_name_or_path, **hf_kwargs)
-            pt_model = PeftModel.from_pretrained(base_model, prompt_tuning_name_or_path, config=pt_config, local_files_only=True)
-            model = cls(hf_model=pt_model, generative=generative, true_token_id=true_token_id,
                          false_token_id=false_token_id, score_type=score_type)
         else:
             model = cls(hf_model=base_model, generative=generative, true_token_id=true_token_id,
